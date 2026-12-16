@@ -6428,6 +6428,36 @@ input.res-search, input.conn-search-input { padding-left: 36px !important; }
   .td-search { flex-basis: 100%; max-width: none; }
   .page-head .wrap { gap: 14px; }
 }
+
+/* ── privacy: empty states and notice ─────────────────────────────────────── */
+.td-empty-wrap { display: none; padding-top: 32px; padding-bottom: 72px; }
+#page-executive.td-is-empty .td-empty-wrap { display: block; }
+#page-executive.td-is-empty .td-toolbar, #page-executive.td-is-empty .td-body { display: none; }
+#page-executive.td-is-empty .td-head-actions .menu-wrap:nth-child(2), #page-executive.td-is-empty .td-head-actions > .btn { display: none; }
+.td-empty { max-width: 680px; padding: 36px 36px 28px; }
+.td-empty-icon { width: 44px; height: 44px; border-radius: 8px; background: var(--surface3); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; color: var(--text); }
+.td-empty h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px; }
+.td-empty p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 22px; max-width: 560px; }
+.td-empty-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.td-empty-foot { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.hm-snap-empty { display: none; padding: 24px 20px 22px; }
+.hm-snap-empty .ic { color: var(--muted); width: 22px; height: 22px; }
+.hm-snap-empty p { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 10px 0 16px; }
+.hm-snap-empty p b { color: var(--text); }
+.hm-snap.is-empty .hm-snap-empty { display: block; }
+.hm-snap.is-empty .hm-snap-kpis, .hm-snap.is-empty .hm-snap-body, .hm-snap.is-empty .hm-snap-foot, .hm-snap.is-empty #hmSnapAsOf { display: none; }
+.conn-empty { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--surface2); }
+.conn-empty > .ic { color: var(--muted); flex: 0 0 auto; margin-top: 2px; }
+.conn-empty b { display: block; font-size: 14px; color: var(--text); }
+.conn-empty span { display: block; font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 3px 0 8px; }
+.privacy-note { display: flex; gap: 8px; align-items: flex-start; margin: 22px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); max-width: 720px; }
+.privacy-note .ic { flex: 0 0 auto; margin-top: 3px; }
+.link-inline, .footer-link { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--text); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.footer-link { color: inherit; }
+.privacy-body { text-align: left; }
+.privacy-body h4 { font-size: 13px; font-weight: 700; color: var(--text); margin: 14px 0 3px; }
+.privacy-body h4:first-child { margin-top: 0; }
+.privacy-body p { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0; }
 </style>
 </head>
 <body>
@@ -6534,6 +6564,11 @@ input.res-search, input.conn-search-input { padding-left: 36px !important; }
           <h4>Most held certifications</h4>
           <div class="bars compact" id="hmSnapBars"></div>
         </div>
+        <div class="hm-snap-empty">
+          <svg class="ic"><use href="#i-shield"/></svg>
+          <p><b>No team data in this browser yet.</b> The snapshot appears once the team workbook is imported in the dashboard. No personal data is stored in this website.</p>
+          <button class="btn btn-ghost btn-sm" onclick="showPage('executive')">Load team data <svg class="ic ic-sm"><use href="#i-arrow"/></svg></button>
+        </div>
         <div class="hm-snap-foot">
           <div class="legend" id="hmSnapLegend"></div>
           <button class="link-arrow" onclick="showPage('executive')">Full dashboard <svg class="ic ic-sm"><use href="#i-arrow"/></svg></button>
@@ -6637,6 +6672,7 @@ input.res-search, input.conn-search-input { padding-left: 36px !important; }
       </button>
       <input type="file" id="wzUploadInput" accept=".json" style="display:none" onchange="wzLoadJSON(event)">
     </div>
+    <p class="privacy-note"><svg class="ic ic-sm"><use href="#i-shield"/></svg><span>Your profile is kept in this browser while you work and saved as files on your own computer. Nothing is uploaded. <button class="link-inline" onclick="showPrivacy()">How data is handled</button></span></p>
   </div>
 </div>
 
@@ -7332,7 +7368,7 @@ input.res-search, input.conn-search-input { padding-left: 36px !important; }
             <div class="menu-label">Template</div>
             <button onclick="tdDownloadTemplate()"><svg class="ic"><use href="#i-download"/></svg><span>Download blank Excel template<small>The column layout the dashboard reads</small></span></button>
             <hr>
-            <button class="danger" onclick="tdResetData()"><svg class="ic"><use href="#i-refresh"/></svg><span>Reset to built-in roster<small>Removes imported data from this browser</small></span></button>
+            <button class="danger" onclick="tdResetData()"><svg class="ic"><use href="#i-trash"/></svg><span>Clear team data<small>Removes imported data from this browser</small></span></button>
           </div>
         </div>
         <div class="menu-wrap">
@@ -7360,6 +7396,23 @@ input.res-search, input.conn-search-input { padding-left: 36px !important; }
         <input type="search" id="execNameFilter" placeholder="Search a name, certification, tool or skill…" oninput="applyNameFilter()" autocomplete="off" aria-label="Search">
       </div>
       <div class="td-count" id="tdCount"></div>
+    </div>
+  </div>
+
+  <div class="wrap td-empty-wrap">
+    <div class="card td-empty">
+      <div class="td-empty-icon"><svg class="ic"><use href="#i-database"/></svg></div>
+      <h2>Load your team data</h2>
+      <p>No team data is stored in this website. The dashboard shows the people you import, and the data stays in this browser only — nothing is uploaded.</p>
+      <div class="td-empty-actions">
+        <button class="btn btn-brand" onclick="document.getElementById('tdExcelInput').click()"><svg class="ic ic-sm"><use href="#i-sheet"/></svg> Import team workbook</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('managerReportInput').click()"><svg class="ic ic-sm"><use href="#i-folder"/></svg> Open saved report</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('execFileInput').click()"><svg class="ic ic-sm"><use href="#i-upload"/></svg> Import profiles</button>
+      </div>
+      <div class="td-empty-foot">
+        <button class="link-arrow" onclick="tdDownloadTemplate()"><svg class="ic ic-sm"><use href="#i-download"/></svg> Download the blank Excel template</button>
+        <button class="link-arrow" onclick="showPrivacy()"><svg class="ic ic-sm"><use href="#i-shield"/></svg> How team data is handled</button>
+      </div>
     </div>
   </div>
 
@@ -8787,8 +8840,8 @@ function _obShowModal({ icon='', title='', message='', buttons=[] }) {
 
 function obModalIconHTML(icon) {
   const s = String(icon || '');
-  const kind = /crit|/.test(s) ? ['crit', 'alert'] : /warn|/.test(s) ? ['warn', 'alert'] : /trash|/.test(s) ? ['crit', 'trash']
-             : /file|||/.test(s) ? ['', 'file'] : /print|/.test(s) ? ['', 'printer'] : ['', 'info'];
+  const kind = /crit/.test(s) ? ['crit', 'alert'] : /warn/.test(s) ? ['warn', 'alert'] : /trash/.test(s) ? ['crit', 'trash']
+             : /file/.test(s) ? ['', 'file'] : /print/.test(s) ? ['', 'printer'] : ['', 'info'];
   return '<div class="ri ' + kind[0] + '"><svg class="ic ic-lg"><use href="#i-' + kind[1] + '"/></svg></div>';
 }
 
@@ -8819,93 +8872,8 @@ function obConfirm(message, { title='Are you sure?', icon='warn', confirmLabel='
 /* ===================================================
    ASK FOR HELP — CONNECT PAGE
 =================================================== */
-const CONN_DPMS = [
-  {name:'Mai Abdel Wahed',email:'mai.abdelwahed@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Mira Rezk',email:'mira.rezk@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Diana Samy',email:'diana.samy@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Salma El Shazly',email:'salma.elshazly@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Noha Al Badry',email:'noha.ahmed@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Mahmoud Dahshan',email:'mahmoud.dahshan@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'May Yassin',email:'may.yassin@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Emad Osman',email:'emad.osman@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Meryanos Elsahar',email:'meryanos.elsahar@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Nada Hossam',email:'nada.hossam@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Mona Tantawi',email:'mona.tantawi.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Bassant Amgad',email:'bassant.amgad@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Rami Magdi',email:'rami.magdi.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Sabah Ismail',email:'Sabah.Ismail@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Hussein Shehada',email:'hussein.shehada@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Ahmed Mohey',email:'ahmed.mohey@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Ahmed Danish',email:'ahmed.danish.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Aliaa Medhat',email:'aliaa.medhat@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Andrew Basha',email:'Andrew.Basha@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Marah Osman',email:'marah.osman@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Marwan ElSawaf',email:'marwan.elsawaf.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Mirna Ahmed',email:'mirna.ahmed@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Mohamed Hesham',email:'mohamed1.hesham@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Nasreen Ahmad',email:'nasreen.ahmad@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Farida Sherif',email:'farida.sherief.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Nadia Ali',email:'nadia.ali.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Lamis Fahmi',email:'lamismaher.fahmi.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Karim Hendy',email:'karim.hendy@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Hussam El Aassar',email:'hussam.elaassar@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Sherif Basiony',email:'sherif.basiony.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Nouran El Sakka',email:'nour.elsakka.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Dona Kaid',email:'dona.kaid.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Nada Megahed',email:'Nada.Megahed@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Omar Allam',email:'omar1.allam.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Maryam Tharwat',email:'maryam.tharwat@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Mohamed Gewely',email:'mohamed.gewely.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Ghadir Allam',email:'ghadir.allam.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Rabab Khattab',email:'rabab.khattab.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Ahmed Raslan',email:'ahmed1.raslan.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Youssef El Nozahy',email:'youssef.elnozahy.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Omar El Gammal',email:'Omar.elgammal@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Ahmed ElKhateeb',email:'ahmed.elkhateeb.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Amina El Haggan',email:'amina.el-haggan.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Abdelrahman Sadek',email:'abdelrahman.sadek.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Hoda Elmehi',email:'hoda.elmehi@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Aly Maher',email:'aly.maher.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Omar Galal',email:'omar.galal.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Rose Khoury',email:'rose.khoury.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Moustafa Shady',email:'moustafa.shady.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Mira Fahim',email:'Mira.fahim@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Yasmine Zaky',email:'yasmeen.zaky.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Mohamed Eid',email:'mohamed2.eid.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Reem Mobarak',email:'reem.mobarak.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Dina Zanaty',email:'dina.zanaty.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Mai Aziz',email:'mai.aziz.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Andrew Fakhry',email:'andrew.fakhry.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Yara Zaki',email:'yara.zaki.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Moutassem Helmy',email:'moutassem.helmy.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Nadine Hashish',email:'nadine.hashish.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Mohamed EL AZHARY',email:'mohamed.elazhary.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Ahmed Osama',email:'ahmed.o.osama.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Peter Ghaly',email:'peter.ghaly.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Ahmed Hweedy',email:'ahmed.hweedy.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Mohab Tawila',email:'mohab.tawila.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Zeina Saafan',email:'zeina.saafan.ext@orange.com',cluster:'Benelux',manager:'Maryam Etry',managerEmail:'maryam.etry@orange.com'},
-  {name:'Nouran Moustafa',email:'nouran.moustafa.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Abanoub Wasfy',email:'abanoub.wasfy.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Merna Bishay',email:'merna.bishay.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Nadine Elhawary',email:'nadine.elhawary.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Hazem Shawkat',email:'hazem.shawkat.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Salma Anwar',email:'salma.anwar.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Ahmed Elhadidy',email:'ahmed1.elhadidy.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Caroline Dib',email:'caroline.dib.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Ehab Rostom',email:'Ehab.Rostom@Orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Sylvia Raouf',email:'sylvia.raouf.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Lina Hamad',email:'Lina.Hamad.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Sarah Mashaly',email:'sarah.mashaly.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Heidi ElMagdoub',email:'heidi.elmagdoub.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Islam Youssef',email:'Islam.youssef.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Ahmed Elbourgy',email:'ahmed.elbourgy.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Nesma Hassan',email:'nesma.hassan.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-  {name:'Habiba Mahdy',email:'Habiba.Mahdy.ext@orange.com',cluster:'N&S EU (Inc. Transversal)',manager:'Karim ElZarka',managerEmail:'karim.elzarka@orange.com'},
-  {name:'Nadine El Hitty',email:'nadine.elhitty.ext@orange.com',cluster:'DACH (Inc. BASF)',manager:'Peter Sabet',managerEmail:'Peter.sabet@orange.com'},
-];
-
-CONN_DPMS.sort((a,b) => a.name.localeCompare(b.name));
+// Filled from the imported team data (see tdSyncDirectory). No names ship with the page.
+const CONN_DPMS = [];
 
 let connSelected = new Set(); // selected emails
 let connTopic    = null;
@@ -8921,7 +8889,7 @@ const CLUSTER_CONFIG = {
   'DACH (Inc. BASF)':          { key: 'dach' },
   'Benelux':                   { key: 'bnlx' },
 };
-const CLUSTER_ORDER = ['N&S EU (Inc. Transversal)', 'DACH (Inc. BASF)', 'Benelux'];
+const CLUSTER_ORDER = ['N&S EU (Inc. Transversal)', 'DACH (Inc. BASF)', 'Benelux', 'Other'];
 
 // ── Filter / render people grid grouped by cluster ────────────────────────
 function connFilterPeople() {
@@ -8933,6 +8901,12 @@ function connFilterPeople() {
     ? CONN_DPMS.filter(p => p.name.toLowerCase().includes(q) || p.cluster.toLowerCase().includes(q))
     : CONN_DPMS;
 
+  if (!CONN_DPMS.length) {
+    grid.innerHTML = '<div class="conn-empty"><svg class="ic"><use href="#i-shield"/></svg><div><b>The directory is empty in this browser.</b>' +
+      '<span>No names or emails are stored in this website. The list fills from the team workbook once it is imported in the Team Dashboard.</span>' +
+      '<button class="link-arrow" onclick="showPage(\'executive\')">Load team data <svg class="ic ic-sm"><use href="#i-arrow"/></svg></button></div></div>';
+    return;
+  }
   if (filtered.length === 0) {
     grid.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:12px 0;grid-column:1/-1;">No DPMs match your search.</div>';
     return;
@@ -8962,13 +8936,13 @@ function connFilterPeople() {
     grid.appendChild(header);
 
     members.forEach(p => {
-      const initials = p.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+      const initials = escH(p.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase());
       const btn = document.createElement('button');
       btn.className = 'conn-person-btn' + (connSelected.has(p.email) ? ' selected' : '');
       btn.dataset.email = p.email;
       btn.innerHTML =
         '<div class="conn-person-avatar">' + initials + '</div>' +
-        '<div class="conn-person-name">' + p.name + '</div>';
+        '<div class="conn-person-name">' + escH(p.name) + '</div>';
       btn.onclick = () => connTogglePerson(p);
       grid.appendChild(btn);
     });
@@ -8996,7 +8970,7 @@ function connRenderChips() {
     if (!person) return;
     const chip = document.createElement('div');
     chip.className = 'conn-chip';
-    chip.innerHTML = person.name;
+    chip.textContent = person.name;
     const rm = document.createElement('button');
     rm.className = 'conn-chip-remove';
     rm.innerHTML = '×';
@@ -10004,9 +9978,11 @@ function loadScript(src) {
    The dashboard always works from ONE list of people (execProfiles). It is
    composed from two things:
 
-     1. a BASE dataset  — the built-in roster below, OR an imported Excel
-                          workbook / saved report, OR (when configured) a
-                          workbook loaded from DATA_SOURCE.excelUrl
+     1. a BASE dataset  — an imported Excel workbook or saved report, OR
+                          (when configured) a workbook loaded from
+                          DATA_SOURCE.excelUrl. No team data ships with the
+                          page: until something is imported the dataset is
+                          empty and the pages show how to load it.
      2. individual profile files (.json from the Profile Builder) layered on
         top of the base, matched to people by name.
 
@@ -10035,89 +10011,6 @@ const XLSX_COLUMNS = ['Name', 'Email', 'Cluster', 'Manager', 'Job Role', 'Certif
 /* Different spellings of the same certification are counted as one. */
 const CERT_ALIASES = { 'acp': 'PMI-ACP', 'pmi acp': 'PMI-ACP', 'pmiacp': 'PMI-ACP', 'safe': 'SAFe', 'psm 1': 'PSM1', 'psm i': 'PSM1', 'pspo 1': 'PSPO1', 'pspo i': 'PSPO1' };
 
-/* Built-in roster: certifications per person. Names must match the directory
-   (CONN_DPMS, further up) — that is where email, cluster and manager come from.
-   This list is the fallback dataset; an imported or linked workbook replaces it. */
-const HARDCODED_TEAM = [
-  { name: "Mahmoud Dahshan", certs: ["PMP", "ACP", "PSM1", "PSPO1", "SAFe"] },
-  { name: "Ghadir Allam", certs: ["PMP", "ACP", "PSM1", "PSPO1", "Synergy Foundation", "Synergy Practitioner"] },
-  { name: "Mohamed Hesham", certs: ["PMP", "ACP", "PSM1", "PSPO1", "Synergy Foundation", "Synergy Practitioner"] },
-  { name: "Peter Ghaly", certs: ["PMP", "ACP", "PSM1", "PSPO1"] },
-  { name: "Meryanos Elsahar", certs: ["PMP", "ACP", "PSM1", "Synergy Foundation", "Synergy Practitioner", "ITIL Foundation", "Six Sigma"] },
-  { name: "Ahmed Mohey", certs: ["PMP", "ACP", "PSM1", "Synergy Foundation", "Synergy Practitioner"] },
-  { name: "Nasreen Ahmad", certs: ["PMP", "ACP", "PSM1", "Synergy Foundation"] },
-  { name: "Ahmed Osama", certs: ["PMP", "ACP", "PSM1", "ITIL Foundation", "ITIL Strategist"] },
-  { name: "Ehab Rostom", certs: ["PMP", "ACP", "PSM1", "ITIL Foundation"] },
-  { name: "Abanoub WASFY", certs: ["PMP", "ACP", "PSM1", "MSC"] },
-  { name: "Hussein Shehada", certs: ["PMP", "ACP", "PSM1"] },
-  { name: "May Yassin", certs: ["PMP", "ACP", "PSM1"] },
-  { name: "Nadia Ali", certs: ["PMP", "ACP", "Synergy Foundation", "Synergy Practitioner", "MSC", "MBA"] },
-  { name: "Hussam El Aassar", certs: ["PMP", "PSM1", "Synergy Foundation", "ITIL Foundation"] },
-  { name: "Bassant Amgad", certs: ["PMP", "PSM1", "Synergy Foundation"] },
-  { name: "Sylvia Raouf", certs: ["PMP", "PSM1", "ITIL Foundation"] },
-  { name: "Islam Youssef", certs: ["PMP", "PSM1"] },
-  { name: "Nadine Elhawary", certs: ["PMP", "PSM1"] },
-  { name: "Mira Fahim", certs: ["PMP", "PSM1"] },
-  { name: "Amina El Haggan", certs: ["PMP", "PSM1", "MBA"] },
-  { name: "Abdelrahman Sadek", certs: ["PMP", "Synergy Foundation", "Synergy Practitioner"] },
-  { name: "Karim Hendy", certs: ["PMP", "Synergy Foundation", "ITIL Foundation"] },
-  { name: "Omar Galal", certs: ["PMP", "Synergy Foundation"] },
-  { name: "Nada Hossam", certs: ["PMP", "Synergy Foundation"] },
-  { name: "Marah Osman", certs: ["PMP", "Synergy Foundation"] },
-  { name: "Merna Bishay", certs: ["PMP", "ITIL Foundation"] },
-  { name: "Aly Maher", certs: ["PMP"] },
-  { name: "Andrew Fakhry", certs: ["PMP"] },
-  { name: "Dona Kaid", certs: ["PMP"] },
-  { name: "Lamis Fahmi", certs: ["PMP", "SCM"] },
-  { name: "Mai Abdel Wahed", certs: ["PMP"] },
-  { name: "Mohamed Gewely", certs: ["PMP"] },
-  { name: "Reem Mobarak", certs: ["PMP"] },
-  { name: "Yara Zaki", certs: ["PMP"] },
-  { name: "Yasmine Zaky", certs: ["PMP"] },
-  { name: "Andrew Basha", certs: ["PMP"] },
-  { name: "Mohamed EL AZHARY", certs: ["ACP"] },
-  { name: "Mona Tantawi", certs: ["ACP"] },
-  { name: "Rose Khoury", certs: ["ACP"] },
-  { name: "Nada Megahed", certs: ["PSM1", "PSPO1", "Synergy Foundation", "Synergy Practitioner", "ITIL Foundation"] },
-  { name: "Emad Osman", certs: ["PSM1", "MSC"] },
-  { name: "Habiba Mahdy", certs: ["PSM1", "MSC"] },
-  { name: "Ahmed Raslan", certs: ["PSM1"] },
-  { name: "Hoda Elmehi", certs: ["PSM1"] },
-  { name: "Moutassem Helmy", certs: ["PSM1"] },
-  { name: "Rabab Khattab", certs: ["PSM1"] },
-  { name: "Farida Sherif", certs: ["PSM1"] },
-  { name: "Salma El Shazly", certs: ["PSM1"] },
-  { name: "Sabah Ismail", certs: ["Synergy Foundation"] },
-  { name: "Ahmed Hweedy", certs: ["MSC"] },
-  { name: "ahmed elbourgy", certs: ["MSC"] },
-  { name: "Ahmed Danish", certs: [] },
-  { name: "Ahmed ElKhateeb", certs: [] },
-  { name: "Ahmed Elhadidy", certs: [] },
-  { name: "Aliaa Medhat", certs: [] },
-  { name: "Caroline Dib", certs: [] },
-  { name: "Dina Zanaty", certs: [] },
-  { name: "Hazem Shawkat", certs: [] },
-  { name: "Heidi ElMagdoub", certs: [] },
-  { name: "Lina Hamad", certs: [] },
-  { name: "Mai Aziz", certs: [] },
-  { name: "Marwan ElSawaf", certs: [] },
-  { name: "Mira Rezk", certs: [] },
-  { name: "Mirna Ahmed", certs: [] },
-  { name: "Mohab Tawila", certs: [] },
-  { name: "Mohamed Eid", certs: [] },
-  { name: "Moustafa Shady", certs: [] },
-  { name: "Nadine Hashish", certs: [] },
-  { name: "Noha Al Badry", certs: [] },
-  { name: "Omar Allam", certs: [] },
-  { name: "Omar El Gammal", certs: [] },
-  { name: "Rami Magdi", certs: [] },
-  { name: "Nouran Moustafa", certs: [] },
-  { name: "Salma Anwar", certs: [] },
-  { name: "Sarah Mashaly", certs: [] },
-  { name: "Sherif Basiony", certs: [] },
-  { name: "Youssef El Nozahy", certs: [] },
-  { name: "Zeina Saafan", certs: [] }
-];
 
 /* ── small helpers ────────────────────────────────────────────────────────── */
 const tdNorm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -10174,22 +10067,22 @@ function tdMakeProfile(raw, source) {
   };
 }
 
-/* Built-in roster = directory (name, email, cluster, manager) + recorded certifications. */
-function rosterProfiles() {
-  const certBy = {};
-  HARDCODED_TEAM.forEach(m => { certBy[tdNorm(m.name)] = m.certs || []; });
-  const seen = new Set();
-  const out = CONN_DPMS.map(d => {
-    seen.add(tdNorm(d.name));
-    return tdMakeProfile({ name: d.name, email: d.email, cluster: d.cluster, manager: d.manager, managerEmail: d.managerEmail, certs: certBy[tdNorm(d.name)] || [] }, 'roster');
-  });
-  HARDCODED_TEAM.forEach(m => { if (!seen.has(tdNorm(m.name))) out.push(tdMakeProfile({ name: m.name, certs: m.certs }, 'roster')); });
-  return out;
+/* Older callers asked for the built-in roster; there is none any more. */
+function rosterProfiles() { return []; }
+function hardcodedTeamToProfiles() { return []; }
+
+/* The Ask a Colleague directory is built from the same dataset, so it only
+   lists people whose data was imported in this browser. */
+function tdSyncDirectory() {
+  if (typeof CONN_DPMS === 'undefined') return;
+  CONN_DPMS.length = 0;
+  execProfiles.filter(p => p.email).forEach(p => CONN_DPMS.push({ name: p.name, email: p.email, cluster: p.clusterKey === 'none' ? 'Other' : CLUSTER_BY_KEY[p.clusterKey].name, manager: p.manager }));
+  if (typeof connSelected !== 'undefined') [...connSelected].forEach(e => { if (!CONN_DPMS.some(p => p.email === e)) connSelected.delete(e); });
+  if (document.getElementById('connPeopleGrid') && typeof connFilterPeople === 'function') { connFilterPeople(); connRenderChips(); connUpdateCompose(); }
 }
-function hardcodedTeamToProfiles() { return rosterProfiles(); }   // kept for older callers
 
 /* ── state ────────────────────────────────────────────────────────────────── */
-let tdBase = null;            // { type:'excel'|'report'|'remote', label, loadedAt, profiles } — null = built-in roster
+let tdBase = null;            // { type:'excel'|'report'|'remote', label, loadedAt, profiles } — null = nothing imported
 let tdImports = [];           // individual profiles layered on top
 let activeCluster = 'all';
 let tdManager = 'all';
@@ -10201,7 +10094,7 @@ let selectedNames = new Set(); // kept for older callers
 function tdSave() {
   try {
     if (tdBase && tdBase.type !== 'remote') localStorage.setItem(BASE_KEY, JSON.stringify(tdBase)); else localStorage.removeItem(BASE_KEY);
-    localStorage.setItem(IMPORTS_KEY, JSON.stringify(tdImports));
+    if (tdImports.length) localStorage.setItem(IMPORTS_KEY, JSON.stringify(tdImports)); else localStorage.removeItem(IMPORTS_KEY);
   } catch (e) { console.warn('Could not save team data in this browser:', e); }
 }
 function saveProfilesToStorage() { tdSave(); }
@@ -10224,7 +10117,7 @@ function tdRestore() {
 
 /* base + imports → execProfiles */
 function tdCompose() {
-  const base = (tdBase && tdBase.profiles.length) ? tdBase.profiles : rosterProfiles();
+  const base = (tdBase && tdBase.profiles.length) ? tdBase.profiles : [];
   const map = new Map();
   base.forEach(p => { if (p.name) map.set(tdNorm(p.name), { ...p }); });
   tdImports.forEach(imp => {
@@ -10238,15 +10131,6 @@ function tdCompose() {
     map.set(k, m);
   });
   execProfiles = [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
-  // manager is inherited from the built-in directory when the data does not carry one
-  execProfiles.forEach(p => {
-    if (p.manager && p.clusterKey !== 'none') return;
-    const d = CONN_DPMS.find(x => tdNorm(x.name) === tdNorm(p.name));
-    if (!d) return;
-    if (!p.manager) { p.manager = d.manager; p.managerEmail = d.managerEmail; }
-    if (!p.email) p.email = d.email;
-    if (p.clusterKey === 'none') { p.clusterKey = tdClusterKey(d.cluster); p.cluster = CLUSTER_BY_KEY[p.clusterKey].name; }
-  });
 }
 function enrichAllProfilesWithCluster() {}   // no longer needed — kept for older callers
 
@@ -10256,6 +10140,7 @@ function tdRefresh() {
   tdRenderChrome();
   applyNameFilter();
   tdRenderHome();
+  tdSyncDirectory();
 }
 
 /* ── filters ──────────────────────────────────────────────────────────────── */
@@ -10307,12 +10192,15 @@ document.addEventListener('click', () => document.querySelectorAll('.menu.open')
 function tdRenderChrome() {
   const src = document.getElementById('tdSource');
   if (!src) return;
-  const baseLabel = !tdBase ? 'Built-in roster'
+  const empty = !execProfiles.length;
+  const page = document.getElementById('page-executive'); if (page) page.classList.toggle('td-is-empty', empty);
+  if (empty) { src.innerHTML = tdIcon('database', 'ic-sm') + '<span>No team data loaded in this browser</span>'; return; }
+  const baseLabel = !tdBase ? 'Individual profiles'
     : tdBase.type === 'excel'  ? 'Excel workbook “' + escH(tdBase.label) + '”'
     : tdBase.type === 'remote' ? 'Team workbook (live)'
     : 'Saved report “' + escH(tdBase.label) + '”';
   const when = tdBase && tdBase.loadedAt ? ' · loaded ' + tdFmtDate(tdBase.loadedAt) : '';
-  const imp = tdImports.length ? ' · <b>' + tdImports.length + '</b> individual profile' + (tdImports.length === 1 ? '' : 's') + ' merged' : '';
+  const imp = tdImports.length && tdBase ? ' · <b>' + tdImports.length + '</b> individual profile' + (tdImports.length === 1 ? '' : 's') + ' merged' : '';
   src.innerHTML = tdIcon('database', 'ic-sm') + '<span>Source: <b>' + baseLabel + '</b>' + when + imp + '</span>';
 
   const counts = { all: 0, nseu: 0, dach: 0, bnlx: 0, none: 0 };
@@ -10642,6 +10530,8 @@ function runComparison() {
 function tdRenderHome() {
   const el = document.getElementById('hmKpiMembers'); if (!el) return;
   const all = execProfiles, n = all.length;
+  const snap = el.closest('.hm-snap'); if (snap) snap.classList.toggle('is-empty', !n);
+  if (!n) return;
   el.textContent = n;
   document.getElementById('hmKpiCerts').textContent = all.reduce((a, p) => a + p.certs.length, 0);
   document.getElementById('hmKpiCertified').textContent = tdPct(all.filter(p => p.certs.length).length, n) + '%';
@@ -10813,13 +10703,14 @@ async function tdLoadRemote() {
   }
 }
 async function tdResetData() {
-  if (!tdBase && !tdImports.length) { obToast('Already showing the built-in roster'); return; }
-  if (!await obConfirm('This removes the imported workbook, report and individual profiles from this browser and shows the built-in roster again.', { title: 'Reset to built-in roster?', icon: 'warn', confirmLabel: 'Reset', danger: true })) return;
+  if (!tdBase && !tdImports.length) { obToast('There is no team data in this browser'); return; }
+  if (!await obConfirm('This removes the imported workbook, report and individual profiles from this browser. Your files are not affected — you can import them again at any time.', { title: 'Clear team data?', icon: 'trash', confirmLabel: 'Clear data', danger: true })) return;
   tdBase = null; tdImports = [];
   tdSave(); clearFilter(); tdRefresh();
+  obToast('Team data cleared from this browser');
 }
 async function clearAllStoredProfiles() { return tdResetData(); }
-async function loadCurrentTeamDashboard() { return tdResetData(); }
+async function loadCurrentTeamDashboard() { showPage('executive'); }
 function tdPrint() {
   document.body.classList.add('printing-team');
   const done = () => { document.body.classList.remove('printing-team'); window.removeEventListener('afterprint', done); };
@@ -10827,6 +10718,25 @@ function tdPrint() {
   window.print();
 }
 async function downloadExecPDF() { tdPrint(); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PRIVACY NOTICE
+═══════════════════════════════════════════════════════════════════════════ */
+function showPrivacy() {
+  obAlert(
+    '<div class="privacy-body">' +
+    '<h4>What this website stores</h4><p>Nothing about people. It contains no names, emails or other personal details, and there is no server or database behind it.</p>' +
+    '<h4>What is collected, and why</h4><p>Name, work email, cluster, manager, job role, certifications, tools, skills, products and languages — plus education and work history in individual profiles. ' +
+      'The purpose is one view of the Delivery Practice\'s skills, to support staffing, training and planning.</p>' +
+    '<h4>Where it is kept</h4><p>Team workbooks, saved reports and profile files stay wherever you keep them. When you import one, the data is held in this browser on this device only, ' +
+      'until you remove it with <b>Data → Clear team data</b>. Profile Builder drafts are saved the same way.</p>' +
+    '<h4>Who can see it</h4><p>Only people who have the files. Keep the team workbook in a restricted location and share it only with those who need it.</p>' +
+    '<h4>AI summary</h4><p>If you use it, the team data in the current view — including some names — is sent to Anthropic\'s API with the key you enter. Use it only where your organisation allows this.</p>' +
+    '<h4>Questions or corrections</h4><p>Contact the platform owner to correct or remove your details from the team workbook.</p>' +
+    '</div>',
+    { title: 'Privacy and data', icon: 'info' });
+}
+
 function tdInit() {
   tdRestore();
   tdRefresh();
@@ -12634,7 +12544,7 @@ function obToast(msg) {
 </script>
 
 <!-- FOOTER -->
-<footer class="app-footer"><div class="wrap"><span>Orange Business · Delivery Practice · DPM Skills Platform</span><span>Internal use only · © 2026 Ahmed El-Bourgy</span></div></footer>
+<footer class="app-footer"><div class="wrap"><span>Orange Business · Delivery Practice · DPM Skills Platform</span><span><button class="footer-link" onclick="showPrivacy()">Privacy and data</button> · Internal use only · © 2026 Ahmed El-Bourgy</span></div></footer>
 
 <!-- BACK TO TOP -->
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" title="Back to top">↑</button>

@@ -35,15 +35,14 @@ Cluster colours mean the same thing everywhere: N&S EU orange, DACH blue, Benelu
 
 ### Where the data comes from
 
-The dataset is built in two layers:
+**No team data is stored in this website or repository.** The dashboard, the home-page snapshot and the Ask a Colleague directory are empty until data is imported in the browser. The dataset is built in two layers:
 
 1. **Base dataset** — one of:
-   - the **built-in roster** (names, clusters, managers and certifications held in the page itself), or
    - a **team workbook** (`.xlsx` / `.csv`) imported from *Data → Import team workbook*, or
    - a **saved report** (`.json`) opened from *Data → Open saved report*.
 2. **Individual profiles** — `.json` files exported from the Profile Builder (*Data → Import profiles*). They are merged on top of the base dataset, matched by name, and add tools, skills, products and languages.
 
-Everything stays in the browser that imported it (`localStorage`). Nothing is uploaded anywhere. *Data → Reset to built-in roster* clears it.
+Imported data stays in the browser that imported it (`localStorage`), on that device only. Nothing is uploaded anywhere. *Data → Clear team data* removes it. Keep the team workbook itself in a restricted location and share it only with those who need it.
 
 ### The team workbook (Excel)
 
@@ -75,7 +74,7 @@ To have every visitor see the same workbook without importing it, set its addres
 
 ```js
 const DATA_SOURCE = {
-  excelUrl:  '',     // link to the team workbook (.xlsx or .csv). Empty = built-in roster.
+  excelUrl:  '',     // link to the team workbook (.xlsx or .csv). Empty = nothing loaded automatically.
   sheetName: ''      // optional sheet name; defaults to "Team", then the first sheet
 };
 ```
@@ -120,11 +119,7 @@ To update a profile later, choose *Update an existing profile* and load the `.js
 
 Search the directory across the three clusters, select one or more people, pick a topic and write the message. One click opens Outlook with recipients, subject and body filled in.
 
-| Cluster | Manager |
-|---------|---------|
-| N&S EU (Inc. Transversal) | Karim ElZarka / Peter Sabet |
-| DACH (Inc. BASF) | Peter Sabet |
-| Benelux | Maryam Etry |
+The directory is built from the team data imported in the same browser (everyone in it with an email address), so it is empty until the team workbook is loaded.
 
 ---
 
@@ -151,6 +146,8 @@ Search the directory across the three clusters, select one or more people, pick 
 | `ob_sp_site_url` | SharePoint site address (remembered) |
 | `ob_claude_key` | API key for the AI summary, if entered |
 
+The *Privacy and data* link in the footer explains to users what is collected, where it is kept and who can see it.
+
 ### Files
 
 ```
@@ -161,18 +158,9 @@ Search the directory across the three clusters, select one or more people, pick 
 
 ---
 
-## Maintaining the built-in roster
+## Maintaining the team data
 
-The built-in roster is used whenever no workbook or report has been imported. It is made of two lists in `index.html`:
-
-- `CONN_DPMS` — the directory: name, email, cluster, manager. Add or remove people here.
-- `HARDCODED_TEAM` — certifications per person. Names must match the directory.
-
-```js
-{ name:'Ahmed Osama', certs:["PMP","ACP","PSM1","ITIL Foundation","MSC"] },
-```
-
-For anything beyond occasional changes, maintain the team in the Excel workbook instead and import it.
+The team is maintained in the Excel workbook, not in the code. Add people, certifications and managers there and import the file again.
 
 To add an option to the Profile Builder, search for `id="certGrid"`, `id="toolGrid"`, `id="skillGrid"` or `id="productGrid"` and add a line:
 
