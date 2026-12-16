@@ -1,172 +1,180 @@
-# 🟠 DPM Skills Profile Platform
+# DPM Skills Platform
 
-> **Internal tool for Orange Business — Delivery Practice**  
-> A fully browser-based platform for Delivery Project Managers to build structured skills profiles, and for managers to aggregate them into a live team analytics dashboard.
+> **Internal tool for Orange Business — Delivery Practice**
+> One place for Delivery Project Managers to record their certifications, tools and delivery experience, and for managers to see capability, coverage and gaps across every cluster.
 
----
-
-## 🚀 Live Site
-
-**[→ Open Platform](https://ahmedwalid4499.github.io/dpm-skills-platform/)**
-
-> No login required. No backend. No installation. Just open and use.
+**[Open the platform](https://ahmedwalid4499.github.io/dpm-skills-platform/)** — no login, no installation, runs entirely in the browser.
 
 ---
 
-## 📌 What This Is
+## What it does
 
-The DPM Skills Profile Platform solves a simple problem: within Orange Business, managers have no structured, consistent way to see what skills and certifications their team actually holds. This platform provides:
-
-- A **guided wizard** for DPMs to build their own skills profiles in ~5 minutes
-- A **Manager Dashboard** to upload team profiles and instantly get a visual team analytics report
-- A **Certification Library** with 18 curated PM certifications and 15 data analytics courses
-- A **Ask for Help** connector to reach colleagues across 3 clusters by email
-
-Everything runs in a single HTML file. No server, no database, no IT setup required.
+| Page | For | What you get |
+|------|-----|--------------|
+| **Overview** | Everyone | Live team snapshot and entry points to every tool |
+| **Team Dashboard** | Managers | Certification coverage, skills matrix, gaps and risks, people directory, side-by-side comparison |
+| **Profile Builder** | DPMs | A guided 11-step profile, exported as PDF, Word or a data file |
+| **Certifications** | Everyone | 18 curated PM certifications and 15 data-analytics courses with cost, prep time and exam format |
+| **Ask a Colleague** | Everyone | Pick colleagues and a topic; Outlook opens with the request filled in |
+| **Useful Links** | Everyone | Related internal tools |
 
 ---
 
-## ✨ Features
+## Team Dashboard
 
-### For DPMs — CV / Skills Profile Builder
+The dashboard always shows one **team dataset**. Filters at the top (cluster, manager, free-text search) apply to every tab.
 
-A clean 11-step wizard covering:
+| Tab | Content |
+|-----|---------|
+| **Overview** | Headline figures · certification coverage by cluster · coverage per cluster · certifications per member · gaps and risks (single-holder certifications, members with nothing recorded, cluster gaps, stale or missing profiles) · delivery competencies, tools and products once detailed profiles exist |
+| **Skills matrix** | Person × certification grid, grouped by cluster. Also available for delivery competencies, tools and products |
+| **People** | Sortable, searchable directory. Click a person for their full profile |
+| **Compare** | Two people side by side, with a competency radar when both have detailed profiles |
+
+Cluster colours mean the same thing everywhere: N&S EU orange, DACH blue, Benelux green.
+
+### Where the data comes from
+
+The dataset is built in two layers:
+
+1. **Base dataset** — one of:
+   - the **built-in roster** (names, clusters, managers and certifications held in the page itself), or
+   - a **team workbook** (`.xlsx` / `.csv`) imported from *Data → Import team workbook*, or
+   - a **saved report** (`.json`) opened from *Data → Open saved report*.
+2. **Individual profiles** — `.json` files exported from the Profile Builder (*Data → Import profiles*). They are merged on top of the base dataset, matched by name, and add tools, skills, products and languages.
+
+Everything stays in the browser that imported it (`localStorage`). Nothing is uploaded anywhere. *Data → Reset to built-in roster* clears it.
+
+### The team workbook (Excel)
+
+*Data → Download blank Excel template* produces a workbook with the exact layout the dashboard reads. *Export → Excel workbook* writes the current dataset in the same layout, so a file can be exported, edited in Excel and imported again.
+
+Sheet **Team** — one row per person:
+
+| Column | Notes |
+|--------|-------|
+| Name | Required. People are matched by name |
+| Email | |
+| Cluster | `N&S EU (Inc. Transversal)`, `DACH (Inc. BASF)` or `Benelux` |
+| Manager | |
+| Job Role | |
+| Certifications | Several values separated by `;` |
+| Tools | Several values separated by `;` |
+| Skills | Several values separated by `;` |
+| Products | Several values separated by `;` |
+| Languages | Several values separated by `;`, optional level in brackets: `English (Fluent)` |
+| Last Updated | Date, `YYYY-MM-DD` |
+
+Sheet **Lists** holds the standard names for clusters, certifications, tools, skills and products. Sheet **Read me** repeats these rules for whoever maintains the file.
+
+Common spellings are normalised on import (for example `ACP` → `PMI-ACP`, `SAFE` → `SAFe`).
+
+### Loading the workbook automatically
+
+To have every visitor see the same workbook without importing it, set its address in `index.html`:
+
+```js
+const DATA_SOURCE = {
+  excelUrl:  '',     // link to the team workbook (.xlsx or .csv). Empty = built-in roster.
+  sheetName: ''      // optional sheet name; defaults to "Team", then the first sheet
+};
+```
+
+The link must return the file itself to an anonymous browser request (direct download, cross-origin access allowed). A link that needs a sign-in — most SharePoint and OneDrive links — cannot be read this way. Note that anything written in the page source, including this link, is visible to anyone who can open the site.
+
+### Exports
+
+*Export → Excel workbook* · *Saved report (.json)* · *Print or save as PDF* (overview and skills matrix on A4). *AI summary* drafts a written summary of the current selection using a Claude API key that you enter yourself; the key is stored only in your browser.
+
+---
+
+## Profile Builder
+
+An 11-step guided form. It saves as you go and can be resumed.
 
 | Step | Content |
 |------|---------|
-| 1 | Basic info — name, role, summary, photo, APM Cluster |
-| 2 | Education — degree, institution, dates |
-| 3 | Languages — with proficiency level picker |
-| 4 | Professional links — LinkedIn, GitHub, custom links |
-| 5 | Certifications — 22 preloaded + custom |
-| 6 | Tools & Platforms — 25 preloaded + custom |
-| 7 | Professional Skills — 28 across 5 PM domains |
-| 8 | Products & Services — 25 Orange Business products |
-| 9 | Work Experience — jobs with bullet points |
-| 10 | Custom Sections — free-form additional content |
-| 11 | Template selection + Generate — **5 CV templates**: Minimal, Corporate, Modern, Executive (graphite/hairline), Editorial (serif masthead) |
+| 1 | Basic info — name, role, summary, photo, APM cluster |
+| 2 | Education |
+| 3 | Languages with proficiency level |
+| 4 | Professional links |
+| 5 | Certifications — 22 preloaded, plus custom |
+| 6 | Tools and platforms — 25 preloaded, plus custom |
+| 7 | Professional skills — 28 across 5 PM domains |
+| 8 | Products and services — 25 preloaded, plus custom |
+| 9 | Work experience |
+| 10 | Custom sections |
+| 11 | Template and generate — Minimal, Corporate, Modern, Executive, Editorial |
 
-**Exports:**
-- 📄 **PDF** — one-click, print-ready A4 CV generated client-side (brand colours preserved, smart page breaks). This is the recommended share format.
-- 📝 **Word Document** — branded `.docx` profile
-- 📦 **JSON Profile** — structured data file for the Manager Dashboard (filename includes name + cluster)
-- 🖨 **Print** — opens the browser print dialog with a dedicated professional A4 print stylesheet (choose *Save as PDF* for vector-quality, selectable text)
-- 📤 **Send to SharePoint** — downloads JSON and opens your SharePoint folder in one click
+**Exports:** PDF (A4, generated in the browser) · Word document · **profile data file (`.json`)** for the Team Dashboard · print · SharePoint hand-off (downloads the data file and opens your team folder).
+
+To update a profile later, choose *Update an existing profile* and load the `.json` file from last time.
 
 ---
 
-### For Managers — Team Dashboard
+## Certifications
 
-Upload your team's JSON profiles (or load a saved report bundle) to get:
+18 project-management certifications with provider, exam format, price, preparation time, difficulty and renewal rules, each linking to the official page, plus 15 data-analytics and reporting courses. Searchable and filterable by domain.
 
-| Section | Description |
-|---------|-------------|
-| KPI Strip | Team size, total certs, unique tools, products coverage |
-| Top Certifications | Ranked list with visual frequency bars |
-| Certification Distribution | Horizontal bar chart, top 10 |
-| Tool Adoption | Horizontal bar chart, top 10 |
-| Products & Services Coverage | Coloured bar chart, top 10 |
-| Skill Gap Heatmap | Person × PM domain grid with colour coding |
-| Team Member Table | Individual breakdown with cert count, tools, skills |
-| Side-by-Side Comparison | Compare any two DPMs across all domains on a radar chart |
-| Team Competency Radar | Average team scores across 5 PM domains |
+## Ask a Colleague
 
-**Three ways to load data:**
+Search the directory across the three clusters, select one or more people, pick a topic and write the message. One click opens Outlook with recipients, subject and body filled in.
 
-1. **Upload CV Profiles** — select `.json` files from the CV Builder
-2. **Load Saved Report** — reload a previously exported team bundle JSON
-3. **🏢 Current Team Dashboard** — instantly loads all 78 team members with their current certifications (hardcoded, editable in the source)
-
-**Report actions:** 💾 Save Report · 📂 Load Report · ⬇ Export PDF · 🖨 Print
+| Cluster | Manager |
+|---------|---------|
+| N&S EU (Inc. Transversal) | Karim ElZarka / Peter Sabet |
+| DACH (Inc. BASF) | Peter Sabet |
+| Benelux | Maryam Etry |
 
 ---
 
-### Certification Library
-
-18 curated PM certifications with:
-- Provider logo, exam format, question count
-- Price, estimated prep time, difficulty level
-- Renewal requirements
-- Direct link to official enrolment page
-
-Filterable by domain: All · Agile · Risk & Governance · Technical · Business
-
-Plus 15 **Data Analytics & Reporting** courses.
-
----
-
-### Ask for Help
-
-Search and email colleagues across 3 clusters:
-
-| Cluster | Manager | Colour |
-|---------|---------|--------|
-| 🌍 N&S EU (Inc. Transversal) | Karim ElZarka / Peter Sabet | Orange |
-| 🏔️ DACH (Inc. BASF) | Peter Sabet | Blue |
-| 🌷 Benelux | Maryam Etry | Green |
-
-Select one or more DPMs → pick a topic → write your message → one click opens Outlook with everything pre-filled.
-
----
-
-## 🛠️ Technical Details
+## Technical details
 
 | Detail | Value |
 |--------|-------|
-| Format | Single self-contained `.html` file |
-| Deployment | GitHub Pages (static hosting) |
-| Backend | None |
-| Authentication | None |
-| Libraries | Chart.js 4.4.1, JSZip 3.10.1, html2pdf.js 0.10.3 (loaded on demand, multi-CDN fallback), Google Fonts |
-| Navigation | Responsive header with a mobile slide-in menu, scroll-progress bar, and back-to-top button |
-| Fonts | Outfit (headings), DM Mono (mono/labels) |
-| Browser storage | `localStorage` (profiles persist across sessions) |
-| Themes | Light + Dark mode, toggled in header, persisted in `localStorage` |
+| Format | One self-contained file, `index.html` |
+| Hosting | GitHub Pages (static) |
+| Backend / login | None |
+| Libraries | Chart.js 4.4.1 · JSZip 3.10.1 · html2pdf.js and SheetJS (both loaded only when needed) · Google Fonts |
+| Fonts | Inter, DM Mono |
+| Themes | Light (default) and dark, toggled in the header |
+| Layout | Responsive; slide-in navigation on small screens |
 
-### localStorage Keys
+### Browser storage
 
 | Key | Purpose |
 |-----|---------|
-| `obTheme` | Light / dark mode preference |
-| `ob_dpm_profiles_v1` | Cached manager dashboard profiles |
-| `ob_sp_site_url` | SharePoint site URL (remembered) |
+| `obTheme` | Theme preference |
+| `ob_dpm_base_v2` | Imported team workbook or saved report |
+| `ob_dpm_imports_v2` | Individual profiles merged on top |
+| `ob_dpm_draft_v1` | Profile Builder draft |
+| `ob_sp_site_url` | SharePoint site address (remembered) |
+| `ob_claude_key` | API key for the AI summary, if entered |
 
----
-
-## 📂 File Structure
+### Files
 
 ```
 /
-└── orange_cv_builder.html    ← The entire platform (single file)
-└── README.md                 ← This file
+├── index.html    ← the entire platform
+└── README.md
 ```
-
-That's it. The whole platform is one file.
 
 ---
 
-## 🔧 Editing the Hardcoded Team Data
+## Maintaining the built-in roster
 
-When a team member earns a new certification, open `orange_cv_builder.html` in any text editor, search for `HARDCODED_TEAM`, and update their `certs` array:
+The built-in roster is used whenever no workbook or report has been imported. It is made of two lists in `index.html`:
+
+- `CONN_DPMS` — the directory: name, email, cluster, manager. Add or remove people here.
+- `HARDCODED_TEAM` — certifications per person. Names must match the directory.
 
 ```js
-// Find the person and edit their certs array:
 { name:'Ahmed Osama', certs:["PMP","ACP","PSM1","ITIL Foundation","MSC"] },
-
-// To add a new cert, just append it:
-{ name:'Ahmed Osama', certs:["PMP","ACP","PSM1","ITIL Foundation","MSC","Six Sigma"] },
 ```
 
-**Available cert names** (must match exactly, case-sensitive):
+For anything beyond occasional changes, maintain the team in the Excel workbook instead and import it.
 
-```
-"PMP"  "ACP"  "PSM1"  "PSPO1"  "Synergy Foundation"  "Synergy Practitioner"
-"SCM"  "SAFE"  "ITIL Foundation"  "ITIL Strategist"  "MSC"  "Six Sigma"  "MBA"
-```
-
-### Adding a new tool or product
-
-Search for `id="toolGrid"` or `id="productGrid"` in the file and add a new label:
+To add an option to the Profile Builder, search for `id="certGrid"`, `id="toolGrid"`, `id="skillGrid"` or `id="productGrid"` and add a line:
 
 ```html
 <label class="check-label"><input type="checkbox" value="New Tool Name"> New Tool Name</label>
@@ -174,7 +182,7 @@ Search for `id="toolGrid"` or `id="productGrid"` in the file and add a new label
 
 ---
 
-## 📋 Preloaded Data
+## Preloaded lists
 
 ### Certifications (22 preloaded in wizard)
 PMP · PRINCE2 · PRINCE2 Agile · PMI-ACP · PMI-RMP · PMI-PBA · CAPM · CSM · SAFe · AgilePM · ITIL v4 · TOGAF · CISSP · CompTIA Project+ · Six Sigma Green Belt · Six Sigma Black Belt · MSP · MoP · P3O · MoR · OKR Practitioner · Design Thinking
@@ -187,30 +195,24 @@ Fortinet · Palo Alto Networks · Cisco Devices · Unified Communications · LAN
 
 ---
 
-## 📤 Updating & Deploying
+## Updating and deploying
 
-1. Edit `orange_cv_builder.html` directly in any text or code editor
-2. Commit and push to the `main` branch
-3. GitHub Pages auto-deploys — live within ~30 seconds
-
-```bash
-git add orange_cv_builder.html
-git commit -m "Update: add new cert for [Name]"
-git push
-```
+1. Edit `index.html`
+2. Commit and push to `main`
+3. GitHub Pages redeploys within about a minute
 
 ---
 
-## 🔗 Related Internal Tools
+## Related internal tools
 
 | Tool | Link |
 |------|------|
 | FTE Calculator | [ahmedwalid4499.github.io/FTE-Calculator](https://ahmedwalid4499.github.io/FTE-Calculator/) |
-| DPMs Portal *(under development)* | [ahmedwalid4499.github.io/dpms-portal](https://ahmedwalid4499.github.io/dpms-portal/) |
+| DPMs Portal *(in development)* | [ahmedwalid4499.github.io/dpms-portal](https://ahmedwalid4499.github.io/dpms-portal/) |
 
 ---
 
-## 👤 Author
+## Author
 
 **Ahmed El-Bourgy**  
 Delivery Project Manager — Orange Business, N&S EU (Inc. Transversal)  
@@ -218,7 +220,7 @@ Delivery Project Manager — Orange Business, N&S EU (Inc. Transversal)
 
 ---
 
-## ⚠️ Internal Use Only
+## Internal use only
 
 This platform is built exclusively for internal use within the Orange Business Delivery Practice. It contains no external-facing data and should not be shared outside the organisation. All profile data is processed entirely in the browser — nothing is sent to any server.
 
